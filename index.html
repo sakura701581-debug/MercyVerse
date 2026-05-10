@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercy Verse Scrims</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6),
+    rgba(0,0,0,0.7)),
+    url('bg.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* Background Glow */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(0,255,255,0.35),
+    transparent 60%);
+
+    filter:blur(40px);
+}
+
+/* Main Container */
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    width:90%;
+}
+
+/* Helmet Icon */
+.logo{
+    font-size:70px;
+    color:#00f7ff;
+
+    text-shadow:
+    0 0 10px #00f7ff,
+    0 0 20px #00f7ff,
+    0 0 40px #00f7ff;
+
+    margin-bottom:20px;
+}
+
+/* Main Heading */
+h1{
+    font-size:80px;
+    font-weight:900;
+    line-height:1;
+
+    color:white;
+
+    text-transform:uppercase;
+
+    text-shadow:
+    0 0 10px rgba(255,255,255,0.6),
+    0 0 20px rgba(255,255,255,0.3);
+}
+
+/* Blue text */
+h1 span{
+    color:#00f7ff;
+
+    text-shadow:
+    0 0 10px #00f7ff,
+    0 0 20px #00f7ff,
+    0 0 40px #00f7ff;
+}
+
+/* Timing Text */
+.timing{
+    margin-top:40px;
+
+    font-size:28px;
+
+    color:white;
+
+    text-shadow:0 0 10px white;
+}
+
+/* Time Buttons */
+.time-buttons{
+    margin-top:25px;
+}
+
+.time-buttons button{
+    margin:12px;
+
+    width:170px;
+    height:65px;
+
+    background:rgba(0,255,255,0.08);
+
+    border:2px solid #00f7ff;
+
+    color:white;
+
+    font-size:28px;
+    font-weight:bold;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 10px #00f7ff,
+    inset 0 0 10px rgba(0,255,255,0.3);
+
+    transition:0.3s;
+}
+
+.time-buttons button:hover{
+    background:#00f7ff;
+    color:black;
+    transform:scale(1.05);
+}
+
+/* Prize Box */
+.prize-box{
+    width:75%;
+
+    margin:50px auto;
+
+    padding:45px;
+
+    border:2px solid #00f7ff;
+
+    border-radius:20px;
+
+    background:rgba(0,255,255,0.05);
+
+    box-shadow:
+    0 0 20px #00f7ff,
+    inset 0 0 20px rgba(0,255,255,0.2);
+}
+
+.prize-box h2{
+    margin:25px;
+
+    font-size:45px;
+
+    color:white;
+
+    text-shadow:0 0 10px white;
+}
+
+.prize-box span{
+    color:#00f7ff;
+
+    text-shadow:
+    0 0 10px #00f7ff,
+    0 0 20px #00f7ff;
+}
+
+/* Register Button */
+.register-btn{
+    margin-top:20px;
+
+    padding:18px 70px;
+
+    background:#00f7ff;
+
+    border:none;
+
+    border-radius:14px;
+
+    color:black;
+
+    font-size:32px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 20px #00f7ff,
+    0 0 40px #00f7ff;
+
+    transition:0.3s;
+}
+
+.register-btn:hover{
+    transform:scale(1.08);
+}
+
+/* Side Neon Lines */
+.register-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+}
+
+.line{
+    width:60px;
+    height:6px;
+    background:#00f7ff;
+
+    box-shadow:0 0 15px #00f7ff;
+}
+
+#selected-time{
+    margin-top:20px;
+
+    font-size:24px;
+
+    color:#00f7ff;
+
+    text-shadow:
+    0 0 10px #00f7ff;
+
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">⛑</div>
+
+<h1>
+MERCY VERSE <br>
+<span>PAID SCRIMS</span>
+</h1>
+
+<div class="timing">
+🕒 Select Match Timing:
+</div>
+
+<div class="time-buttons">
+
+<button onclick="selectTime('3 PM')">
+3 PM
+</button>
+
+<button onclick="selectTime('9 PM')">
+9 PM
+</button>
+
+</div>
+<p id="selected-time">
+No Time Selected
+</p>
+
+<div class="prize-box">
+
+<h2>💰 Entry: <span>₹25</span></h2>
+
+<h2>🏆 Prize Pool: <span>₹250</span></h2>
+
+</div>
+
+<div class="register-wrapper">
+
+<div class="line"></div>
+
+<button class="register-btn"
+onclick="window.location.href='Register.html'">
+REGISTER NOW
+</button>
+
+<div class="line"></div>
+
+</div>
+
+</div>
+<script>
+
+function selectTime(time){
+
+document.getElementById("selected-time")
+.innerText = "Selected Time: " + time;
+
+}
+
+</script>
+</body>
+</html>
